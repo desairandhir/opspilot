@@ -1,0 +1,40 @@
+cat > .gitignore <<'EOF'
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+EOF
+
+# Claude local settings
+backend/.claude/settings.local.json
+
+# Local agent configuration
+backend/.agents/settings.local.json
+
+# Local AI tool settings
+backend/.claude/settings.local.json
+backend/.agents/settings.local.json
