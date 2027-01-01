@@ -7,14 +7,17 @@ describe('HealthController', () => {
   let healthService: HealthService;
 
   const mockHealthService = {
-    getHealth: jest.fn().mockReturnValue({
+    getHealth: jest.fn().mockResolvedValue({
       status: 'ok',
       service: 'opspilot-api',
-      timestamp: '2026-12-30T13:44:50.815Z',
+      database: 'connected',
+      timestamp: '2027-01-01T09:00:00.000Z',
     }),
   };
 
   beforeEach(async () => {
+    jest.clearAllMocks();
+
     const module: TestingModule = await Test.createTestingModule({
       controllers: [HealthController],
       providers: [
@@ -29,19 +32,15 @@ describe('HealthController', () => {
     healthService = module.get<HealthService>(HealthService);
   });
 
-  afterEach(() => {
-    jest.clearAllMocks();
-  });
-
   it('should be defined', () => {
     expect(controller).toBeDefined();
   });
 
-  it('should return health information from the service', () => {
-    const result = controller.getHealth();
+  it('should return health information from the service', async () => {
+    const result = await controller.getHealth();
 
     expect(result.status).toBe('ok');
-    expect(result.service).toBe('opspilot-api');
+    expect(result.database).toBe('connected');
     expect(healthService.getHealth).toHaveBeenCalledTimes(1);
   });
 });

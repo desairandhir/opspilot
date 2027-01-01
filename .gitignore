@@ -1,4 +1,36 @@
-cat > .gitignore <<'EOF'
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local AI tool settings
+backend/.claude/settings.local.json
+backend/.agents/settings.local.jsoncat > .gitignore <<'EOF'
 # Dependencies
 node_modules/
 
@@ -38,3 +70,9 @@ backend/.agents/settings.local.json
 # Local AI tool settings
 backend/.claude/settings.local.json
 backend/.agents/settings.local.json
+
+# Local AI coding assistant configuration
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
+backend/skills-lock.json
